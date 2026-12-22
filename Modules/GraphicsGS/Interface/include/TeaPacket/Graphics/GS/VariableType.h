@@ -5,6 +5,7 @@
 #ifndef TEAPACKET_GRAPHICS_GS_VARIABLETYPE_H
 #define TEAPACKET_GRAPHICS_GS_VARIABLETYPE_H
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Graphics/GS/VariableBaseType.h"
 #include "TeaPacket/Types/Array.h"
 
@@ -50,7 +51,7 @@ extern "C" {
  * Gets the size of a Type on the GPU. Some types are padded, and this will account for that.
  * @return The size of the given type, in bytes.
  */
-size_t TP_GfxGS_ShaderVar_GetSize(TP_GfxGS_VariableType);
+TP_GraphicsGS_API size_t TP_GfxGS_ShaderVar_GetSize(TP_GfxGS_VariableType);
 
 #ifdef __cplusplus
 }

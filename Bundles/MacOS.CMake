@@ -9,6 +9,8 @@ set(TP_Bundle_MacOS_SystemLib     MacOS     PARENT_SCOPE)
 set(TP_Bundle_MacOS_TimeLib       QuartzCore   PARENT_SCOPE)
 set(TP_Bundle_MacOS_WindowLib     Cocoa     PARENT_SCOPE)
 
+include("${TEAPACKET_ROOT}/Bundles/Shared.CMake")
+
 if(NOT COMMAND TP_Bundle_MacOS_CMakeFunction)
     function(TP_Bundle_MacOS_CMakeFunction Target)
     endfunction()

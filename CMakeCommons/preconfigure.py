@@ -48,6 +48,10 @@ def generate_common_vars():
             consts_file.write(f"\t\t{module}\n")
         consts_file.write(")\n")
 
+    with open("../Bundles/Shared.CMake", "w") as shared_bundle_file:
+        for module in has_impl_modules:
+            shared_bundle_file.write(f"set(TeaPacket_{module}_SHARED 1 PARENT_SCOPE)\n")
+
 
 
     # RETUrn TO OLD CWD

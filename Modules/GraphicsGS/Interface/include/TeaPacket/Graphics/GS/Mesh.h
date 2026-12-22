@@ -10,6 +10,7 @@ extern "C"
 {
 #endif
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Graphics/GS/MeshParams.h"
 
 typedef struct TP_GfxGS_Mesh TP_GfxGS_Mesh;
@@ -18,11 +19,11 @@ typedef struct TP_GfxGS_Mesh TP_GfxGS_Mesh;
  * Creates a mesh with the parameters given.
  * @return The mesh created.
  */
-TP_GfxGS_Mesh* TP_GfxGS_Mesh_Create(const TP_GfxGS_MeshParams*);
+TP_GraphicsGS_API TP_GfxGS_Mesh* TP_GfxGS_Mesh_Create(const TP_GfxGS_MeshParams*);
 /**
  * Destroys a mesh.
  */
-void TP_GfxGS_Mesh_Destroy(TP_GfxGS_Mesh*);
+TP_GraphicsGS_API void TP_GfxGS_Mesh_Destroy(TP_GfxGS_Mesh*);
 
 /**
  * Sets a Mesh to be the currently active Mesh.
@@ -30,7 +31,7 @@ void TP_GfxGS_Mesh_Destroy(TP_GfxGS_Mesh*);
  * Only one Mesh may be active at a time.
  * @warning Calling TP_GfxGS_DrawMesh without any active Mesh is undefined behavior.
  */
-void TP_GfxGS_Mesh_SetActive(TP_GfxGS_Mesh*);
+TP_GraphicsGS_API void TP_GfxGS_Mesh_SetActive(TP_GfxGS_Mesh*);
 
 #ifdef __cplusplus
 }

@@ -3,12 +3,11 @@ project(TeaPacket_Memory_CMem)
 
 include("${TEAPACKET_ROOT}/CMakeCommons/CommonFunctions.CMake")
 
-TP_add_interface_subdirectory(Memory)
+TP_ModuleImplBegin(Memory)
 
 file(GLOB_RECURSE sources source/*.c*)
 
-add_library(TeaPacket_Memory_CMem STATIC ${sources})
-target_link_libraries(TeaPacket_Memory_CMem TeaPacket_Memory_Base)
+add_library(TeaPacket_Memory_CMem ${TP_MODULE_IMPL_TYPE} ${sources})
 
 include("${TEAPACKET_ROOT}/CMakeCommons/CommonEnd.CMake")
 

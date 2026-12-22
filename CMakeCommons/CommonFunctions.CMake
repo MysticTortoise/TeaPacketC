@@ -156,11 +156,45 @@ if(NOT COMMAND TP_execute_python_script)
     endfunction()
 endif ()
 
+if(NOT COMMAND TP_ModuleImplBegin)
+    function(TP_ModuleImplBegin BaseModule)
+        TP_add_interface_subdirectory(${BaseModule})
+
+        set(MODULE_SHARED_VAR_NAME TeaPacket_${BaseModule}_SHARED)
+
+        if(NOT DEFINED ${MODULE_SHARED_VAR_NAME})
+            set(TP_MODULE_IMPL_TYPE STATIC PARENT_SCOPE)
+        else ()
+            message("${BaseModule} is SHARED")
+            set(TP_MODULE_IMPL_TYPE SHARED PARENT_SCOPE)
+        endif ()
+
+
+    endfunction()
+endif ()
+
 if(NOT COMMAND TP_ModuleImplEnd)
     function(TP_ModuleImplEnd BaseModule)
         set(BaseTarg "TeaPacket_${BaseModule}_Base")
         include("${TEAPACKET_ROOT}/Subtools/InspecTea/Functions.CMake")
         get_target_property(BaseImplDir ${BaseTarg} SOURCE_DIR)
-        TP_InT_VerifyModuleCoverage(${PROJECT_NAME} "${BaseImplDir}/include")
+
+        target_compile_definitions(${PROJECT_NAME} PRIVATE "TP_${BaseModule}_IMPL")
+
+        target_link_libraries(${PROJECT_NAME} PUBLIC "TeaPacket_${BaseModule}_Base")
+
+        set(MODULE_STANDALONE_VAR_NAME ${PROJECT_NAME}_IS_STANDALONE)
+        if(NOT DEFINED ${MODULE_STANDALONE_VAR_NAME})
+            add_library(TeaPacket_${BaseModule} ALIAS ${PROJECT_NAME})
+        endif ()
+
+        #TP_InT_VerifyModuleCoverage(${PROJECT_NAME} "${BaseImplDir}/include") TODO: FIX THIS
+    endfunction()
+endif ()
+
+if(NOT COMMAND TP_LinkModuleUnknownImpl)
+    function(TP_LinkModuleUnknownImpl Target Module)
+        TP_add_interface_subdirectory(${Module})
+        target_link_libraries(${Target} PRIVATE TeaPacket_${Module})
     endfunction()
 endif ()

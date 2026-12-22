@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.28)
 project(TeaPacket_Assets_CPPSTDFile)
 include("${TEAPACKET_ROOT}/CMakeCommons/CommonFunctions.CMake")
 
-TP_add_interface_subdirectory(Assets)
+TP_ModuleImplBegin(Assets)
 TP_add_interface_subdirectory(Memory)
 TP_add_interface_subdirectory(Logging)
 
@@ -10,11 +10,11 @@ set(CMAKE_CXX_STANDARD 17)
 
 file(GLOB_RECURSE sources source/*.c*)
 
-add_library(TeaPacket_Assets_CPPSTDFile STATIC ${sources})
+add_library(TeaPacket_Assets_CPPSTDFile ${TP_MODULE_IMPL_TYPE} ${sources})
 target_include_directories(TeaPacket_Assets_CPPSTDFile PRIVATE source)
 target_include_directories(TeaPacket_Assets_CPPSTDFile PUBLIC include)
-target_link_libraries(TeaPacket_Assets_CPPSTDFile TeaPacket_Assets_Base
-        TeaPacket_Memory_Base TeaPacket_Logging_Base)
+
+target_link_libraries(TeaPacket_Assets_CPPSTDFile PRIVATE TeaPacket_Memory TeaPacket_Logging)
 
 if(NOT DEFINED TeaPacket_Assets_AssetPrepend)
     set(TeaPacket_Assets_AssetPrepend "assets/")

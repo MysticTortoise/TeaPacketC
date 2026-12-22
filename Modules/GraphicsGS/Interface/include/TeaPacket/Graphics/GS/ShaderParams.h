@@ -5,6 +5,7 @@
 #ifndef TEAPACKET_GRAPHICS_GS_SHADERPARAMS_H
 #define TEAPACKET_GRAPHICS_GS_SHADERPARAMS_H
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Types/Array.h"
 #include "TeaPacket/Graphics/GS/VariableType.h"
 

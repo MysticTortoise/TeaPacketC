@@ -6,7 +6,7 @@ include("${TEAPACKET_ROOT}/Generators/EnumMapGen/Functions.CMake")
 
 set(CMAKE_CXX_STANDARD 20)
 
-TP_add_interface_subdirectory(Input)
+TP_ModuleImplBegin(Input)
 TP_add_interface_subdirectory(Types)
 TP_add_interface_subdirectory(Logging)
 TP_add_interface_subdirectory(Memory)
@@ -14,7 +14,7 @@ TP_add_impl_subdirectory(Window Windows)
 
 file(GLOB_RECURSE sources source/*.c*)
 
-add_library(TeaPacket_Input_GameInput STATIC ${sources})
+add_library(TeaPacket_Input_GameInput ${TP_MODULE_IMPL_TYPE} ${sources})
 
 TP_EnumMapGen("${CMAKE_CURRENT_SOURCE_DIR}/generators/VirtualKey.gmap" TeaPacket_Input_GameInput)
 TP_EnumMapGen("${CMAKE_CURRENT_SOURCE_DIR}/generators/MouseButton.gmap" TeaPacket_Input_GameInput)
@@ -34,13 +34,13 @@ endif ()
 target_include_directories(TeaPacket_Input_GameInput PRIVATE source)
 target_include_directories(TeaPacket_Input_GameInput PUBLIC include 
 "${GAMEINPUT_DIR}/include")
-target_link_libraries(TeaPacket_Input_GameInput TeaPacket_Input_Base 
-        TeaPacket_Logging_Base
+target_link_libraries(TeaPacket_Input_GameInput PRIVATE
         TeaPacket_Window_Windows
         TeaPacket_Types_Base
-        TeaPacket_Memory_Base
         "${GAMEINPUT_DIR}/lib/GameInput.lib"
 )
+TP_LinkModuleUnknownImpl(TeaPacket_Input_GameInput Memory)
+TP_LinkModuleUnknownImpl(TeaPacket_Input_GameInput Logging)
 
 TP_ModuleImplEnd(Input)
 include("${TEAPACKET_ROOT}/CMakeCommons/CommonEnd.CMake")

@@ -5,6 +5,7 @@
 #ifndef TEAPACKET_TEAPACKET_GRAPHICS_GS_VIEWPORTPARAMETERS_H
 #define TEAPACKET_TEAPACKET_GRAPHICS_GS_VIEWPORTPARAMETERS_H
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Types/Numeric.h"
 
 typedef struct

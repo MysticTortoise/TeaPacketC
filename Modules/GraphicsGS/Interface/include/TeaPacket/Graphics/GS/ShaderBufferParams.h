@@ -5,6 +5,7 @@
 #ifndef TEAPACKET_TEAPACKET_GRAPHICS_GS_SHADERBUFFERPARAMETERS_H
 #define TEAPACKET_TEAPACKET_GRAPHICS_GS_SHADERBUFFERPARAMETERS_H
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Graphics/GS/VariableType.h"
 
 

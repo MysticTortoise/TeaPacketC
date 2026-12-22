@@ -3,14 +3,12 @@ project(TeaPacket_Random_STDRandom)
 
 include("${TEAPACKET_ROOT}/CMakeCommons/CommonFunctions.CMake")
 
-TP_add_interface_subdirectory(Random)
+TP_ModuleImplBegin(Random)
 
 file(GLOB_RECURSE sources source/*.c*)
 
-add_library(TeaPacket_Random_STDRandom STATIC ${sources})
+add_library(TeaPacket_Random_STDRandom ${TP_MODULE_IMPL_TYPE} ${sources})
 target_include_directories(TeaPacket_Random_STDRandom PRIVATE source)
-#target_include_directories(TeaPacket_Time_STDChrono PUBLIC include)
-target_link_libraries(TeaPacket_Random_STDRandom TeaPacket_Random_Base)
 
 TP_ModuleImplEnd(Random)
 include("${TEAPACKET_ROOT}/CMakeCommons/CommonEnd.CMake")

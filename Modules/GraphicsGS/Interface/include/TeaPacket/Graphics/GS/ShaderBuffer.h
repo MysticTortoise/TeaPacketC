@@ -6,6 +6,7 @@
 #ifndef TEAPACKET_GRAPHICS_GS_SHADERBUFFER_H
 #define TEAPACKET_GRAPHICS_GS_SHADERBUFFER_H
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Graphics/GS/ShaderBufferParams.h"
 #include "TeaPacket/Graphics/GS/VariableType.h"
 #include "TeaPacket/Types/Numeric.h"
@@ -20,20 +21,20 @@ typedef struct TP_GfxGS_ShaderBuffer TP_GfxGS_ShaderBuffer;
  * Creates a ShaderBuffer from the given parameters.
  * @return The created ShaderBuffer
  */
-TP_GfxGS_ShaderBuffer* TP_GfxGS_ShaderBuffer_Create(const TP_GfxGS_ShaderBufferParams*);
+TP_GraphicsGS_API TP_GfxGS_ShaderBuffer* TP_GfxGS_ShaderBuffer_Create(const TP_GfxGS_ShaderBufferParams*);
 /**
  * Destroys a ShaderBuffer.
  */
-void TP_GfxGS_ShaderBuffer_Destroy(TP_GfxGS_ShaderBuffer*);
+TP_GraphicsGS_API void TP_GfxGS_ShaderBuffer_Destroy(TP_GfxGS_ShaderBuffer*);
 
 /**
  * Gets the size of a Shader Buffer's data.
  * @return The size of the Shader Buffer's data, in bytes.
  */
-size_t TP_GfxGS_ShaderBuffer_GetSize(TP_GfxGS_ShaderBuffer*);
+TP_GraphicsGS_API size_t TP_GfxGS_ShaderBuffer_GetSize(TP_GfxGS_ShaderBuffer*);
 
 
-void TP_GfxGS_ShaderBuffer_SendData(TP_GfxGS_ShaderBuffer*,
+TP_GraphicsGS_API void TP_GfxGS_ShaderBuffer_SendData(TP_GfxGS_ShaderBuffer*,
                                        const void* data,
                                        size_t offset,
                                        TP_GfxGS_VariableType dataType);
@@ -49,7 +50,7 @@ void TP_GfxGS_ShaderBuffer_SendData(TP_GfxGS_ShaderBuffer*,
  * Additionally, the target platform may expect your data in a specific format (i.e. Endian Swapped)
  * Check your target platform for specific information.
  */
-void TP_GfxGS_ShaderBuffer_SendRawData(TP_GfxGS_ShaderBuffer*,
+TP_GraphicsGS_API void TP_GfxGS_ShaderBuffer_SendRawData(TP_GfxGS_ShaderBuffer*,
                                        const void* data,
                                        size_t length,
                                        size_t offset);
@@ -59,7 +60,7 @@ void TP_GfxGS_ShaderBuffer_SendRawData(TP_GfxGS_ShaderBuffer*,
  * (i.e. the binding location of a uniform block in GLSL)
  * @param slot The slot to bind this buffer to.
  */
-void TP_GfxGS_ShaderBuffer_SetActive(TP_GfxGS_ShaderBuffer*,
+TP_GraphicsGS_API void TP_GfxGS_ShaderBuffer_SetActive(TP_GfxGS_ShaderBuffer*,
                                         tp_u8 slot);
 
 

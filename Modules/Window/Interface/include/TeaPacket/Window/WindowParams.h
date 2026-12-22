@@ -5,6 +5,7 @@
 #ifndef TEAPACKET_WINDOW_PARAMS_H
 #define TEAPACKET_WINDOW_PARAMS_H
 
+#include "TeaPacket/Window/_generated.h"
 #include "TeaPacket/Types/Array.h"
 #include "TeaPacket/Types/Numeric.h"
 

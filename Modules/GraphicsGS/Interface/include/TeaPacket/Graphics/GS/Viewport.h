@@ -6,6 +6,7 @@
 #ifndef TEAPACKET_GRAPHICS_GS_VIEWPORT_H
 #define TEAPACKET_GRAPHICS_GS_VIEWPORT_H
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Graphics/GS/ViewportParams.h"
 
 #ifdef __cplusplus
@@ -19,11 +20,11 @@ typedef struct TP_GfxGS_Viewport TP_GfxGS_Viewport;
  * @param params The parameters to create this Viewport with.
  * @return The created Viewport.
  */
-TP_GfxGS_Viewport* TP_GfxGS_Viewport_Create(const TP_GfxGS_ViewportParams* params);
+TP_GraphicsGS_API TP_GfxGS_Viewport* TP_GfxGS_Viewport_Create(const TP_GfxGS_ViewportParams* params);
 /**
  * Destroys a Viewport.
  */
-void TP_GfxGS_Viewport_Destroy(TP_GfxGS_Viewport*);
+TP_GraphicsGS_API void TP_GfxGS_Viewport_Destroy(TP_GfxGS_Viewport*);
 
 /**
  * Sets this Viewport to be the current active target for rendering.
@@ -33,25 +34,25 @@ void TP_GfxGS_Viewport_Destroy(TP_GfxGS_Viewport*);
  * Calling this function multiple times without calling TP_GfxGS_Viewport_FinishRender is undefined behavior.
  * @param viewport The Viewport to be targeted.
  */
-void TP_GfxGS_Viewport_BeginRender(TP_GfxGS_Viewport* viewport);
+TP_GraphicsGS_API void TP_GfxGS_Viewport_BeginRender(TP_GfxGS_Viewport* viewport);
 /**
  * Finishes rendering the current Viewport..
  * @details This function must be preceded with a call to TP_GfxGS_Viewport_BeginRender.
  * @warning Calling this function without a prior call to TP_GfxGS_Viewport_BeginRender,
  * or after another call to TP_GfxGS_Viewport_FinishRender, is undefined behavior.
  */
-void TP_GfxGS_Viewport_FinishRender(void);
+TP_GraphicsGS_API void TP_GfxGS_Viewport_FinishRender(void);
 
 /**
  * Gets the width of a Viewport.
  * @return The width of the Viewport, in pixels.
  */
-tp_u16 TP_GfxGS_Viewport_GetWidth(TP_GfxGS_Viewport*);
+TP_GraphicsGS_API tp_u16 TP_GfxGS_Viewport_GetWidth(TP_GfxGS_Viewport*);
 /**
  * Gets the height of a Viewport.
  * @return The height of the Viewport, in pixels.
  */
-tp_u16 TP_GfxGS_Viewport_GetHeight(TP_GfxGS_Viewport*);
+TP_GraphicsGS_API tp_u16 TP_GfxGS_Viewport_GetHeight(TP_GfxGS_Viewport*);
 
 #ifdef __cplusplus
 }

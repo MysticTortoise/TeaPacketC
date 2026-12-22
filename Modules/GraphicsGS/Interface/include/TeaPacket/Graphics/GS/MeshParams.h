@@ -5,6 +5,7 @@
 #ifndef TEAPACKET_GRAPHICS_GS_MESHPARAMS_H
 #define TEAPACKET_GRAPHICS_GS_MESHPARAMS_H
 
+#include "TeaPacket/GraphicsGS/_generated.h"
 #include "TeaPacket/Graphics/GS/VariableType.h"
 #include "TeaPacket/Types/Array.h"
 
