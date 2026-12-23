@@ -188,6 +188,19 @@ if(NOT COMMAND TP_ModuleImplEnd)
             add_library(TeaPacket_${BaseModule} ALIAS ${PROJECT_NAME})
         endif ()
 
+        get_target_property(app_output ${PROJECT_NAME} RUNTIME_OUTPUT_DIRECTORY)
+        if(NOT app_output)
+            set(app_output "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")
+
+            if(NOT app_output)
+                set(app_output "${CMAKE_BINARY_DIR}")
+            endif ()
+        endif ()
+        set(app_output "${app_output}/lib")
+
+        set_target_properties(${PROJECT_NAME} PROPERTIES LIBRARY_OUTPUT_DIRECTORY "${app_output}")
+        message("${app_output}")
+
         #TP_InT_VerifyModuleCoverage(${PROJECT_NAME} "${BaseImplDir}/include") TODO: FIX THIS
     endfunction()
 endif ()

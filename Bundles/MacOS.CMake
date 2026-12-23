@@ -13,5 +13,9 @@ include("${TEAPACKET_ROOT}/Bundles/Shared.CMake")
 
 if(NOT COMMAND TP_Bundle_MacOS_CMakeFunction)
     function(TP_Bundle_MacOS_CMakeFunction Target)
+        set_target_properties(${Target} PROPERTIES
+            BUILD_WITH_INSTALL_RPATH TRUE
+            INSTALL_RPATH "@executable_path/lib"
+        )
     endfunction()
 endif ()
