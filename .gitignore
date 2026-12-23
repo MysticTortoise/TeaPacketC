@@ -1059,3 +1059,5 @@ generated
 
 
 .venv
+
+*/_generated.h
